@@ -1,0 +1,2000 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Отчет по лабораторной работе №1 по веб-программированию">
+      
+      
+        <meta name="author" content="Дидык Глеб Олегович">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ЛР1 — Работа с сокетами - ЛР1 — Работа с сокетами</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="ЛР1 — Работа с сокетами" class="md-header__button md-logo" aria-label="ЛР1 — Работа с сокетами" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ЛР1 — Работа с сокетами
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ЛР1 — Работа с сокетами
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ЛР1 — Работа с сокетами" class="md-nav__button md-logo" aria-label="ЛР1 — Работа с сокетами" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ЛР1 — Работа с сокетами
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1 — Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1 — Работа с сокетами
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические задания
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практические задания">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 1. Обмен сообщениями по UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 1. Обмен сообщениями по UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 2. Вычисления через TCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 2. Вычисления через TCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-html-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 3. Раздача HTML-страницы по HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 3. Раздача HTML-страницы по HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 4. Многопользовательский чат на сокетах
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 4. Многопользовательский чат на сокетах">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-getpost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 5. Веб-сервер для учета оценок (GET/POST)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 5. Веб-сервер для учета оценок (GET/POST)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты проверки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические задания
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практические задания">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 1. Обмен сообщениями по UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 1. Обмен сообщениями по UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 2. Вычисления через TCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 2. Вычисления через TCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вариант
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-html-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 3. Раздача HTML-страницы по HTTP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 3. Раздача HTML-страницы по HTTP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 4. Многопользовательский чат на сокетах
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 4. Многопользовательский чат на сокетах">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-getpost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 5. Веб-сервер для учета оценок (GET/POST)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Задание 5. Веб-сервер для учета оценок (GET/POST)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задача
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходный код
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты проверки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no1">Лабораторная работа №1 — Работа с сокетами</h1>
+<p><strong>Выполнил:</strong> Дидык Глеб Олегович<br />
+<strong>Дисциплина:</strong> Веб-программирование<br />
+<strong>Вариант задания 2:</strong> №4 — площадь параллелограмма (№12 в журнале)<br />
+<strong>Язык программирования:</strong> Python 3</p>
+<h2 id="_1">Цель работы</h2>
+<p>Изучить клиент-серверное взаимодействие через сокеты Python, работу с UDP и TCP, передачу HTTP-ответов, многопользовательский чат и обработку GET/POST-запросов.</p>
+<h2 id="_2">Практические задания</h2>
+<h3 id="1-udp">Задание 1. Обмен сообщениями по UDP</h3>
+<h4 id="_3">Задача</h4>
+<p>Реализовать сервер и клиент на базе библиотеки <code>socket</code> с использованием UDP. Клиент передает строку <code>Hello, server</code>, сервер выводит ее в консоль и возвращает <code>Hello, client</code>.</p>
+<h4 id="_4">Реализация</h4>
+<p>Файлы: <code>task_1_udp/server.py</code> и <code>task_1_udp/client.py</code>.</p>
+<p>Сервер создает сокет типа <code>socket.SOCK_DGRAM</code>, привязывает его к адресу <code>127.0.0.1:5000</code> через <code>bind()</code> и принимает датаграммы методом <code>recvfrom()</code>. Сервер получает адрес отправителя и отвечает ему с помощью <code>sendto()</code>. Клиент использует аналогичный UDP-сокет и после отправки ожидает ответ. Соединение перед передачей датаграммы не устанавливается.</p>
+<p>Ключевые операции:</p>
+<pre><code class="language-python"># Сервер
+server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+server.bind(('127.0.0.1', 5000))
+data, address = server.recvfrom(4096)
+server.sendto(b'Hello, client', address)
+
+# Клиент
+client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+client.sendto(b'Hello, server', ('127.0.0.1', 5000))
+response, _ = client.recvfrom(4096)
+</code></pre>
+<h4 id="_5">Проверка</h4>
+<ol>
+<li>Запустить сервер командой <code>python task_1_udp/server.py</code> из корня проекта.</li>
+<li>Запустить клиент командой <code>python task_1_udp/client.py</code> в другом терминале.</li>
+<li>Убедиться, что сервер вывел сообщение клиента, а клиент — ответ сервера.</li>
+</ol>
+<p>Ожидаемый результат на сервере: <code>Hello, server</code>. На клиенте: <code>Hello, client</code>.</p>
+<h4 id="_6">Результат</h4>
+<p>Обеспечен двусторонний обмен сообщениями с помощью UDP. Преимуществом метода является отсутствие этапа установления соединения, недостатком — отсутствие гарантии доставки.</p>
+<h4 id="_7">Исходный код</h4>
+<p><strong>Сервер UDP (<code>task_1_udp/server.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 1: UDP-сервер.&quot;&quot;&quot;
+import os
+import socket
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5000'))
+
+
+def main():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as server:
+        server.bind((HOST, PORT))
+        print(f'UDP-сервер запущен на {HOST}:{PORT}')
+        while True:
+            data, address = server.recvfrom(4096)
+            print(f'От {address}: {data.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)}')
+            server.sendto('Hello, client'.encode('utf-8'), address)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nСервер остановлен')
+</code></pre>
+<p><strong>Клиент UDP (<code>task_1_udp/client.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 1: UDP-клиент.&quot;&quot;&quot;
+import os
+import socket
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5000'))
+
+
+def main():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
+        client.settimeout(5)
+        client.sendto('Hello, server'.encode('utf-8'), (HOST, PORT))
+        try:
+            data, address = client.recvfrom(4096)
+        except socket.timeout:
+            print('Сервер не ответил за 5 секунд')
+            return
+        print(f'Ответ от {address}: {data.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)}')
+
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<h3 id="2-tcp">Задание 2. Вычисления через TCP</h3>
+<h4 id="_8">Вариант</h4>
+<p>Порядковый номер в журнале — <strong>12</strong>. Согласно распределению вариантов задания, выбран <strong>вариант 4 — поиск площади параллелограмма</strong>.</p>
+<h4 id="_9">Задача</h4>
+<p>Реализовать TCP-клиент и TCP-сервер. Клиент считывает с клавиатуры основание параллелограмма <code>a</code> и высоту <code>h</code>, отправляет их серверу. Сервер вычисляет площадь и возвращает результат.</p>
+<p>Формула площади:</p>
+<p>[S = a \cdot h]</p>
+<p>Здесь <code>a</code> — основание, <code>h</code> — высота, <code>S</code> — площадь параллелограмма.</p>
+<h4 id="_10">Реализация</h4>
+<p>Исходные файлы: <code>task_2_tcp/server.py</code> и <code>task_2_tcp/client.py</code>.</p>
+<ul>
+<li>Клиент создает TCP-соединение с сервером с помощью <code>socket.create_connection()</code> и отправляет введенные значения.</li>
+<li>Сервер создает сокет типа <code>socket.SOCK_STREAM</code>, выполняет <code>bind()</code>, <code>listen()</code>, <code>accept()</code> и обрабатывает запрос.</li>
+<li>Параметры передаются в формате JSON в одной строке; в ответ клиент получает JSON с результатом или текстом ошибки.</li>
+<li>Сервер проверяет, что основание и высота положительны и являются конечными числами.</li>
+</ul>
+<p>Пример запроса:</p>
+<pre><code class="language-json">{&quot;a&quot;: 5, &quot;h&quot;: 3}
+</code></pre>
+<p>Пример ответа:</p>
+<pre><code class="language-json">{&quot;ok&quot;: true, &quot;result&quot;: &quot;Площадь параллелограмма: 15&quot;}
+</code></pre>
+<h4 id="_11">Проверка</h4>
+<ol>
+<li>Открыть терминал в папке <code>task_2_tcp</code> и запустить <code>py server.py</code>.</li>
+<li>Открыть второй терминал в той же папке и запустить <code>py client.py</code>.</li>
+<li>Ввести <code>a = 5</code> и <code>h = 3</code>.</li>
+<li>Убедиться, что клиент выводит <code>Площадь параллелограмма: 15</code>.</li>
+<li>Ввести отрицательное значение и проверить сообщение об ошибке.</li>
+</ol>
+<h4 id="_12">Результат</h4>
+<p>Реализована передача параметров через TCP, серверный расчет площади параллелограмма по варианту 4 и возврат результата клиенту.</p>
+<h4 id="_13">Исходный код</h4>
+<p><strong>TCP-сервер (<code>task_2_tcp/server.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 2. TCP-сервер: площадь параллелограмма S = a * h.&quot;&quot;&quot;
+import json
+import math
+import os
+import socket
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5001'))
+
+
+def area_of_parallelogram(request):
+    &quot;&quot;&quot;Вычисляет площадь по основанию a и высоте h.&quot;&quot;&quot;
+    if not isinstance(request, dict):
+        raise ValueError('Ожидался JSON-объект с числами a и h')
+    try:
+        a = float(request['a'])
+        h = float(request['h'])
+    except (KeyError, ValueError, TypeError, OverflowError) as error:
+        raise ValueError('Основание a и высота h должны быть числами') from error
+    if not (math.isfinite(a) and math.isfinite(h)):
+        raise ValueError('Числа должны быть конечными')
+    if a &lt;= 0 or h &lt;= 0:
+        raise ValueError('Основание и высота должны быть больше нуля')
+    area = a * h
+    if not math.isfinite(area):
+        raise ValueError('Слишком большие значения')
+    return f'Площадь параллелограмма: {area:.6g}'
+
+
+def main():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server.bind((HOST, PORT))
+        server.listen()
+        print(f'TCP-сервер запущен на {HOST}:{PORT}')
+        print('Вариант 4: площадь параллелограмма S = a * h')
+
+        while True:
+            connection, address = server.accept()
+            with connection:
+                connection.settimeout(10)
+                try:
+                    with connection.makefile('rb') as stream:
+                        request_line = stream.readline(8193)
+                    if not request_line or len(request_line) &gt; 8192 or not request_line.endswith(b'\n'):
+                        raise ValueError('Неправильный запрос')
+                    request = json.loads(request_line.decode('utf-8'))
+                    result = area_of_parallelogram(request)
+                    response = {'ok': True, 'result': result}
+                except (ValueError, KeyError, TypeError, UnicodeError, OSError) as error:
+                    response = {'ok': False, 'error': str(error)}
+                try:
+                    connection.sendall((json.dumps(response, ensure_ascii=False) + '\n').encode('utf-8'))
+                except OSError:
+                    pass
+                print(f'Запрос от {address}: {response}')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nСервер остановлен')
+</code></pre>
+<p><strong>TCP-клиент (<code>task_2_tcp/client.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 2. TCP-клиент для расчета площади параллелограмма (вариант 4).&quot;&quot;&quot;
+import json
+import os
+import socket
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5001'))
+
+
+def main():
+    try:
+        a = float(input('Введите основание параллелограмма a: '))
+        h = float(input('Введите высоту параллелограмма h: '))
+
+        request = {'a': a, 'h': h}
+        with socket.create_connection((HOST, PORT), timeout=5) as client:
+            client.settimeout(10)
+            message = json.dumps(request, ensure_ascii=False) + '\n'
+            client.sendall(message.encode('utf-8'))
+            with client.makefile('rb') as stream:
+                answer = stream.readline(8193)
+
+        if not answer:
+            print('Сервер не отправил ответ')
+            return
+
+        response = json.loads(answer.decode('utf-8'))
+        if response.get('ok'):
+            print(response['result'])
+        else:
+            print('Ошибка:', response.get('error', 'неизвестная ошибка'))
+    except (ValueError, OSError, json.JSONDecodeError, UnicodeError) as error:
+        print('Ошибка:', error)
+
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<h3 id="3-html-http">Задание 3. Раздача HTML-страницы по HTTP</h3>
+<h4 id="_14">Задача</h4>
+<p>Создать сервер на модуле <code>socket</code>, который читает файл <code>index.html</code> и возвращает его содержимое клиенту в формате HTTP-ответа.</p>
+<h4 id="_15">Реализация</h4>
+<p>Файлы: <code>task_3_http/server.py</code> и <code>task_3_http/index.html</code>.</p>
+<p>После принятия TCP-соединения сервер читает строку HTTP-запроса и определяет метод и адрес ресурса. При запросе <code>GET /</code> считывается локальный файл <code>index.html</code>. Сервер формирует HTTP-ответ со строкой статуса, заголовками, пустой строкой и HTML-телом.</p>
+<p>Схема ответа:</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: &lt;количество байт HTML&gt;
+Connection: close
+
+&lt;содержимое index.html&gt;
+</code></pre>
+<p>Значение <code>Content-Length</code> вычисляется по количеству байт тела ответа, а не по количеству символов. Для неизвестных путей возвращается <code>404 Not Found</code>, а для неподдерживаемых методов — <code>405 Method Not Allowed</code>.</p>
+<h4 id="_16">Проверка</h4>
+<ol>
+<li>Запустить <code>python task_3_http/server.py</code>.</li>
+<li>Открыть страницу http://127.0.0.1:5003/.</li>
+<li>Убедиться, что браузер показывает заголовок «Лабораторная работа №1» и текст из файла <code>index.html</code>.</li>
+</ol>
+<h4 id="_17">Результат</h4>
+<p>Реализована передача HTML-страницы по HTTP без применения готового веб-фреймворка или HTTP-сервера.</p>
+<h4 id="_18">Исходный код</h4>
+<p><strong>HTTP-сервер (<code>task_3_http/server.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 3: HTTP-сервер, отдающий локальный index.html.&quot;&quot;&quot;
+import os
+from pathlib import Path
+import socket
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5003'))
+INDEX_PATH = Path(__file__).with_name('index.html')
+
+
+def response(status, body, content_type='text/html; charset=utf-8'):
+    headers = (
+        f'HTTP/1.1 {status}\r\n'
+        f'Content-Type: {content_type}\r\n'
+        f'Content-Length: {len(body)}\r\n'
+        'Connection: close\r\n'
+        '\r\n'
+    )
+    return headers.encode('ascii') + body
+
+
+def main():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server.bind((HOST, PORT))
+        server.listen()
+        print(f'Откройте http://{HOST}:{PORT}/')
+        while True:
+            connection, address = server.accept()
+            with connection:
+                connection.settimeout(5)
+                try:
+                    request = connection.recv(4096)
+                    first_line = request.split(b'\r\n', 1)[0]
+                    print(f'Запрос от {address}: {first_line.decode(&quot;ascii&quot;, errors=&quot;replace&quot;)}')
+                    parts = first_line.split(b' ')
+                    if len(parts) != 3:
+                        data = response('400 Bad Request', b'Bad Request', 'text/plain; charset=utf-8')
+                    elif parts[0] != b'GET':
+                        data = response('405 Method Not Allowed', b'Method Not Allowed', 'text/plain; charset=utf-8')
+                    elif parts[1] != b'/':
+                        data = response('404 Not Found', b'Not Found', 'text/plain; charset=utf-8')
+                    else:
+                        data = response('200 OK', INDEX_PATH.read_bytes())
+                    connection.sendall(data)
+                except (OSError, ValueError) as error:
+                    print('Ошибка обработки:', error)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nСервер остановлен')
+</code></pre>
+<p><strong>HTML-страница (<code>task_3_http/index.html</code>)</strong></p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;ЛР1 — HTML через сокет&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 60px auto; padding: 24px; background: #f7f8fa; }
+        main { background: white; padding: 32px; border-radius: 14px; box-shadow: 0 5px 20px #0001; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Лабораторная работа №1&lt;/h1&gt;
+        &lt;h2&gt;Практическое задание 3&lt;/h2&gt;
+        &lt;p&gt;Эта HTML-страница загружена из файла &lt;code&gt;index.html&lt;/code&gt;
+           и отправлена браузеру через TCP-сокет средствами Python.&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 id="4">Задание 4. Многопользовательский чат на сокетах</h3>
+<h4 id="_19">Задача</h4>
+<p>Создать TCP-чат для нескольких пользователей, используя <code>socket</code> и <code>threading</code>. Поддержать выбор имени пользователя, получение чужих сообщений и выход из чата.</p>
+<h4 id="_20">Реализация</h4>
+<p>Файлы: <code>task_4_chat/server.py</code>, <code>task_4_chat/client.py</code>.</p>
+<p>Сервер использует <code>socket.SOCK_STREAM</code> и слушает порт <code>5004</code>. Для каждого подключения создается отдельный поток <code>threading.Thread</code>, который принимает сообщения соответствующего пользователя. Словарь <code>clients</code> содержит подключенные клиентские сеансы и их уникальные имена. Доступ к словарю синхронизирован <code>threading.Lock</code>.</p>
+<p>Взаимодействие использует текстовые JSON-сообщения, разделенные символом новой строки. Клиент первым сообщением отправляет имя:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;join&quot;, &quot;name&quot;: &quot;Анна&quot;}
+</code></pre>
+<p>Затем он может отправлять сообщения:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;chat&quot;, &quot;text&quot;: &quot;Привет!&quot;}
+</code></pre>
+<p>На стороне другого клиента отображается имя отправителя и сообщение. Сервер рассылает сообщения всем подключенным участникам, кроме отправителя. Команда <code>/exit</code> приводит к отправке служебного сообщения <code>exit</code>, отключению клиента и уведомлению остальных участников.</p>
+<p>Для всех пользователей используется <strong>один и тот же клиентский файл</strong> <code>client.py</code>. Не требуется создавать отдельные файлы под каждого участника.</p>
+<h4 id="_21">Проверка</h4>
+<ol>
+<li>Запустить <code>python task_4_chat/server.py</code>.</li>
+<li>Запустить <code>python task_4_chat/client.py</code> в двух независимых терминалах.</li>
+<li>В первом терминале указать имя <code>Анна</code>, во втором — <code>Борис</code>.</li>
+<li>Написать сообщение от имени <code>Анна</code> и проверить его получение в терминале <code>Борис</code>.</li>
+<li>Ответить от имени <code>Борис</code>; убедиться, что ответ получил клиент <code>Анна</code>.</li>
+<li>В одном клиенте ввести <code>/exit</code> и проверить уведомление о выходе в другом терминале.</li>
+</ol>
+<h4 id="_22">Результат</h4>
+<p>Реализован многопользовательский TCP-чат с независимыми потоками для сетевых подключений и приема сообщений клиентом, идентификацией пользователей и корректным выходом.</p>
+<h4 id="_23">Исходный код</h4>
+<p><strong>Сервер чата (<code>task_4_chat/server.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 4: многопользовательский TCP-чат с потоками.&quot;&quot;&quot;
+import json
+import os
+import socket
+import threading
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5004'))
+MAX_LINE = 16384
+clients = {}  # имя в нижнем регистре -&gt; ClientSession
+clients_lock = threading.Lock()
+
+
+class ClientSession:
+    def __init__(self, connection, name):
+        self.connection = connection
+        self.name = name
+        self.send_lock = threading.Lock()
+
+    def send(self, data):
+        payload = (json.dumps(data, ensure_ascii=False) + '\n').encode('utf-8')
+        with self.send_lock:
+            self.connection.sendall(payload)
+
+
+def broadcast(data, exclude=None):
+    with clients_lock:
+        recipients = list(clients.values())
+    for recipient in recipients:
+        if recipient is exclude:
+            continue
+        try:
+            recipient.send(data)
+        except OSError:
+            # Клиентский поток удалит оборванное соединение.
+            pass
+
+
+def handle_client(connection, address):
+    session = None
+    print(f'Новое подключение: {address}')
+    with connection:
+        connection.settimeout(120)
+        try:
+            with connection.makefile('rb') as reader:
+                join_line = reader.readline(MAX_LINE + 1)
+                if not join_line or len(join_line) &gt; MAX_LINE or not join_line.endswith(b'\n'):
+                    return
+                join_data = json.loads(join_line.decode('utf-8'))
+                if not isinstance(join_data, dict) or join_data.get('type') != 'join':
+                    return
+                name = join_data.get('name')
+                if not isinstance(name, str) or not 1 &lt;= len(name.strip()) &lt;= 24:
+                    return
+                name = name.strip()
+                if any(char in name for char in '\r\n\t'):
+                    return
+
+                session = ClientSession(connection, name)
+                with clients_lock:
+                    if name.casefold() in clients:
+                        session.send({'type': 'error', 'text': 'Имя уже занято'})
+                        session = None
+                        return
+                    others = [client.name for client in clients.values()]
+                    clients[name.casefold()] = session
+
+                session.send({'type': 'system', 'text': 'Вы вошли в чат. Участники: ' +
+                              (', '.join(others) if others else 'пока никого нет')})
+                broadcast({'type': 'system', 'text': f'{name} вошел в чат'}, exclude=session)
+                print(f'{name} подключился')
+
+                while True:
+                    line = reader.readline(MAX_LINE + 1)
+                    if not line:
+                        break
+                    if len(line) &gt; MAX_LINE or not line.endswith(b'\n'):
+                        session.send({'type': 'error', 'text': 'Слишком длинное сообщение'})
+                        break
+                    request = json.loads(line.decode('utf-8'))
+                    if not isinstance(request, dict):
+                        continue
+                    if request.get('type') == 'exit':
+                        break
+                    if request.get('type') != 'chat':
+                        continue
+                    message = request.get('text')
+                    if not isinstance(message, str) or not message.strip():
+                        continue
+                    if len(message) &gt; 500:
+                        session.send({'type': 'error', 'text': 'Максимум 500 символов'})
+                        continue
+                    print(f'{name}: {message}')
+                    broadcast({'type': 'chat', 'name': name, 'text': message}, exclude=session)
+        except (OSError, ValueError, UnicodeError, json.JSONDecodeError) as error:
+            print(f'Клиент {address} отключен: {error}')
+        finally:
+            if session is not None:
+                with clients_lock:
+                    if clients.get(session.name.casefold()) is session:
+                        del clients[session.name.casefold()]
+                broadcast({'type': 'system', 'text': f'{session.name} вышел из чата'})
+                print(f'{session.name} вышел')
+
+
+def main():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server.bind((HOST, PORT))
+        server.listen()
+        print(f'Чат-сервер запущен на {HOST}:{PORT}')
+        while True:
+            connection, address = server.accept()
+            threading.Thread(target=handle_client, args=(connection, address), daemon=True).start()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nЧат-сервер остановлен')
+</code></pre>
+<p><strong>Клиент чата (<code>task_4_chat/client.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 4: запустите этот же файл в нескольких терминалах.&quot;&quot;&quot;
+import json
+import os
+import socket
+import threading
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5004'))
+
+
+def send_message(connection, message):
+    connection.sendall((json.dumps(message, ensure_ascii=False) + '\n').encode('utf-8'))
+
+
+def receive_messages(connection, stopped):
+    try:
+        with connection.makefile('rb') as reader:
+            while not stopped.is_set():
+                line = reader.readline(16385)
+                if not line:
+                    break
+                data = json.loads(line.decode('utf-8'))
+                if data.get('type') == 'chat':
+                    print(f'\n[{data.get(&quot;name&quot;, &quot;?&quot;)}]: {data.get(&quot;text&quot;, &quot;&quot;)}')
+                else:
+                    print(f'\n[Система]: {data.get(&quot;text&quot;, &quot;&quot;)}')
+                if data.get('type') == 'error':
+                    break
+    except (OSError, ValueError, UnicodeError):
+        pass
+    finally:
+        if not stopped.is_set():
+            print('\n[Система]: соединение с сервером завершено')
+        stopped.set()
+
+
+def main():
+    name = input('Ваше имя в чате: ').strip()
+    if not name or len(name) &gt; 24 or any(char in name for char in '\r\n\t'):
+        print('Имя должно содержать от 1 до 24 символов без переводов строки')
+        return
+    try:
+        with socket.create_connection((HOST, PORT), timeout=5) as connection:
+            connection.settimeout(None)
+            stopped = threading.Event()
+            send_message(connection, {'type': 'join', 'name': name})
+            receiver = threading.Thread(target=receive_messages,
+                                        args=(connection, stopped), daemon=True)
+            receiver.start()
+            print('Введите текст и нажмите Enter. Для выхода — /exit')
+            try:
+                while not stopped.is_set():
+                    message = input()
+                    if message.strip().lower() == '/exit':
+                        break
+                    if message.strip():
+                        send_message(connection, {'type': 'chat', 'text': message})
+            except (EOFError, KeyboardInterrupt):
+                pass
+            try:
+                send_message(connection, {'type': 'exit'})
+                connection.shutdown(socket.SHUT_WR)
+            except OSError:
+                pass
+            stopped.set()
+    except OSError as error:
+        print('Не удалось подключиться:', error)
+    print('Вы вышли из чата')
+
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<h3 id="5-getpost">Задание 5. Веб-сервер для учета оценок (GET/POST)</h3>
+<h4 id="_24">Задача</h4>
+<p>Реализовать веб-сервер средствами <code>socket</code>, который принимает дисциплины и оценки через POST и показывает все накопленные оценки через GET в виде HTML-страницы.</p>
+<h4 id="_25">Реализация</h4>
+<p>Файлы: <code>task_5_http_grades/server.py</code>, <code>task_5_http_grades/grades.json</code>.</p>
+<p>Сервер слушает TCP-порт <code>5005</code>, самостоятельно разбирает HTTP-запрос, получает метод, путь, заголовки и тело. Запрос <code>GET /</code> возвращает HTML-страницу со списком оценок и формой ввода. При <code>POST /grades</code> сервер принимает данные HTML-формы (<code>application/x-www-form-urlencoded</code>), проверяет значения и сохраняет их в JSON-файл. После сохранения браузер перенаправляется на страницу журнала ответом <code>303 See Other</code>.</p>
+<p>Структура хранения — словарь, где ключом является название дисциплины, а значением — список ее оценок:</p>
+<pre><code class="language-json">{
+  &quot;Математика&quot;: [5, 4],
+  &quot;Физика&quot;: [3]
+}
+</code></pre>
+<p>При получении новой оценки применяется операция:</p>
+<pre><code class="language-python">grades.setdefault(discipline, []).append(grade)
+</code></pre>
+<p>Таким образом, две оценки одного предмета попадают в <strong>один список</strong>, а не создают две строки с повторяющейся дисциплиной. После изменения структуры данные записываются в <code>grades.json</code>, поэтому сохраняются между перезапусками сервера.</p>
+<p>Для обработки HTML-формы используется <code>urllib.parse.parse_qs</code>. Названия дисциплин экранируются методом <code>html.escape</code> для безопасного вывода в HTML. Допускаются оценки от 2 до 5.</p>
+<h4 id="_26">Проверка</h4>
+<ol>
+<li>Запустить <code>python task_5_http_grades/server.py</code>.</li>
+<li>Открыть http://127.0.0.1:5005/.</li>
+<li>Ввести дисциплину <code>Математика</code> и оценку <code>5</code>.</li>
+<li>Повторно ввести <code>Математика</code> и оценку <code>4</code>.</li>
+<li>Ввести дисциплину <code>Физика</code> и оценку <code>3</code>.</li>
+<li>Проверить, что в журнале одна строка для математики со списком <code>5, 4</code> и одна строка для физики с оценкой <code>3</code>.</li>
+<li>Перезапустить сервер и убедиться, что данные сохранились.</li>
+</ol>
+<h4 id="_27">Результат</h4>
+<p>Реализован простой HTTP-сервер с методами GET/POST, группировкой данных по дисциплинам и постоянным хранением оценок в структурированном JSON-файле.</p>
+<h4 id="_28">Исходный код</h4>
+<p><strong>HTTP-сервер журнала (<code>task_5_http_grades/server.py</code>)</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;Задание 5: HTTP GET/POST на обычных сокетах, журнал оценок по предметам.&quot;&quot;&quot;
+import html
+import json
+import os
+from pathlib import Path
+import socket
+from urllib.parse import parse_qs
+
+HOST = os.getenv('HOST', '127.0.0.1')
+PORT = int(os.getenv('PORT', '5005'))
+DATA_PATH = Path(os.getenv('GRADES_FILE', str(Path(__file__).with_name('grades.json'))))
+MAX_HEADERS = 16384
+MAX_BODY = 8192
+
+
+def load_grades():
+    if not DATA_PATH.exists():
+        return {}
+    with DATA_PATH.open('r', encoding='utf-8') as file:
+        data = json.load(file)
+    if not isinstance(data, dict):
+        raise ValueError('grades.json должен хранить словарь')
+    return data
+
+
+def save_grades(grades):
+    temporary = DATA_PATH.with_suffix('.tmp')
+    temporary.write_text(json.dumps(grades, ensure_ascii=False, indent=2), encoding='utf-8')
+    temporary.replace(DATA_PATH)
+
+
+def http_response(status, body, content_type='text/html; charset=utf-8', extra_headers=''):
+    if isinstance(body, str):
+        body = body.encode('utf-8')
+    header = (
+        f'HTTP/1.1 {status}\r\n'
+        f'Content-Type: {content_type}\r\n'
+        f'Content-Length: {len(body)}\r\n'
+        f'{extra_headers}'
+        'Connection: close\r\n'
+        '\r\n'
+    )
+    return header.encode('ascii') + body
+
+
+def render_html(grades):
+    rows = []
+    for discipline, marks in sorted(grades.items(), key=lambda item: item[0].casefold()):
+        escaped_name = html.escape(discipline)
+        marks_text = ', '.join(str(mark) for mark in marks)
+        rows.append(f'&lt;tr&gt;&lt;td&gt;{escaped_name}&lt;/td&gt;&lt;td&gt;{marks_text}&lt;/td&gt;&lt;td&gt;{len(marks)}&lt;/td&gt;&lt;/tr&gt;')
+    table_rows = '\n'.join(rows) or '&lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;Оценок пока нет&lt;/td&gt;&lt;/tr&gt;'
+    return f'''&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Журнал оценок — ЛР1&lt;/title&gt;
+&lt;style&gt;
+  body {{ font-family: Arial, sans-serif; background: #f6f7fa; margin: 0; color: #243044; }}
+  main {{ max-width: 780px; margin: 50px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 4px 20px #0001; }}
+  input, button {{ font: inherit; padding: 9px; margin: 4px; }}
+  table {{ border-collapse: collapse; width: 100%; margin-top: 24px; }}
+  th, td {{ padding: 10px; border: 1px solid #ddd; text-align: left; }}
+  th {{ background: #f0f2f5; }}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Журнал оценок&lt;/h1&gt;
+&lt;p&gt;Добавьте оценку. Несколько оценок одной дисциплины сохраняются в общем списке.&lt;/p&gt;
+&lt;form method=&quot;POST&quot; action=&quot;/grades&quot;&gt;
+  &lt;label&gt;Дисциплина &lt;input name=&quot;discipline&quot; required maxlength=&quot;100&quot; placeholder=&quot;Математика&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Оценка &lt;input name=&quot;grade&quot; type=&quot;number&quot; required min=&quot;2&quot; max=&quot;5&quot;&gt;&lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Сохранить&lt;/button&gt;
+&lt;/form&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Дисциплина&lt;/th&gt;&lt;th&gt;Оценки&lt;/th&gt;&lt;th&gt;Количество&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;{table_rows}&lt;/tbody&gt;&lt;/table&gt;
+&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;'''
+
+
+def read_request(connection):
+    buffer = bytearray()
+    while b'\r\n\r\n' not in buffer:
+        chunk = connection.recv(4096)
+        if not chunk:
+            raise ValueError('Неполные HTTP-заголовки')
+        buffer.extend(chunk)
+        if len(buffer) &gt; MAX_HEADERS + MAX_BODY:
+            raise ValueError('Слишком большой запрос')
+    header_bytes, initial_body = bytes(buffer).split(b'\r\n\r\n', 1)
+    if len(header_bytes) &gt; MAX_HEADERS:
+        raise ValueError('Слишком большие заголовки')
+    header_lines = header_bytes.decode('iso-8859-1').split('\r\n')
+    parts = header_lines[0].split(' ')
+    if len(parts) != 3 or parts[2] not in ('HTTP/1.0', 'HTTP/1.1'):
+        raise ValueError('Неверная строка HTTP-запроса')
+    method, path, _ = parts
+    headers = {}
+    for line in header_lines[1:]:
+        if ':' not in line:
+            raise ValueError('Некорректный HTTP-заголовок')
+        key, value = line.split(':', 1)
+        key = key.strip().lower()
+        if key in headers and key == 'content-length':
+            raise ValueError('Дублированный Content-Length')
+        headers[key] = value.strip()
+    if headers.get('transfer-encoding'):
+        raise ValueError('Transfer-Encoding не поддерживается')
+    if method == 'POST' and 'content-length' not in headers:
+        raise ValueError('Укажите Content-Length')
+    try:
+        length = int(headers.get('content-length', '0'))
+    except ValueError as error:
+        raise ValueError('Неверный Content-Length') from error
+    if not 0 &lt;= length &lt;= MAX_BODY:
+        raise ValueError('Слишком большое тело запроса')
+    body = bytearray(initial_body[:length])
+    while len(body) &lt; length:
+        chunk = connection.recv(length - len(body))
+        if not chunk:
+            raise ValueError('Неполное тело запроса')
+        body.extend(chunk)
+    return method, path.split('?', 1)[0], headers, bytes(body)
+
+
+def process_request(connection, grades):
+    try:
+        method, path, headers, body = read_request(connection)
+        if method == 'GET' and path == '/':
+            return http_response('200 OK', render_html(grades))
+        if method == 'POST' and path == '/grades':
+            if headers.get('content-type', '').split(';', 1)[0].strip().lower() != 'application/x-www-form-urlencoded':
+                return http_response('415 Unsupported Media Type', 'Ожидается HTML-форма')
+            try:
+                fields = parse_qs(body.decode('utf-8'), keep_blank_values=True, strict_parsing=True)
+                discipline = fields['discipline'][0].strip()
+                grade_text = fields['grade'][0]
+                if len(fields.get('discipline', [])) != 1 or len(fields.get('grade', [])) != 1:
+                    raise ValueError('Укажите по одному значению предмета и оценки')
+                if not 1 &lt;= len(discipline) &lt;= 100:
+                    raise ValueError('Название дисциплины: от 1 до 100 символов')
+                grade = int(grade_text)
+                if grade not in (2, 3, 4, 5):
+                    raise ValueError('Оценка должна быть от 2 до 5')
+            except (KeyError, ValueError, UnicodeError) as error:
+                return http_response('400 Bad Request', f'&lt;h1&gt;Ошибка ввода&lt;/h1&gt;&lt;p&gt;{html.escape(str(error))}&lt;/p&gt;')
+            # Ключом словаря является дисциплина, значением — список оценок.
+            grades.setdefault(discipline, []).append(grade)
+            save_grades(grades)
+            return http_response('303 See Other', b'', extra_headers='Location: /\r\n')
+        if path in ('/', '/grades'):
+            return http_response('405 Method Not Allowed', '&lt;h1&gt;Метод не поддерживается&lt;/h1&gt;')
+        return http_response('404 Not Found', '&lt;h1&gt;Страница не найдена&lt;/h1&gt;')
+    except (ValueError, UnicodeError, socket.timeout) as error:
+        return http_response('400 Bad Request', f'&lt;h1&gt;Некорректный запрос&lt;/h1&gt;&lt;p&gt;{html.escape(str(error))}&lt;/p&gt;')
+
+
+def main():
+    grades = load_grades()
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server.bind((HOST, PORT))
+        server.listen()
+        print(f'Журнал оценок: http://{HOST}:{PORT}/')
+        while True:
+            connection, address = server.accept()
+            with connection:
+                connection.settimeout(5)
+                try:
+                    connection.sendall(process_request(connection, grades))
+                    print(f'Обработан запрос: {address}')
+                except (OSError, ValueError) as error:
+                    print(f'Ошибка {address}: {error}')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        print('\nСервер остановлен')
+</code></pre>
+<h2 id="_29">Результаты проверки</h2>
+<p>На компьютере автора команда <code>py -m unittest discover -s tests -v</code> выполнила 5 тестов успешно (<code>OK</code>). Во втором задании проверено вычисление площади: <code>a = 5</code>, <code>h = 4</code>, результат — <code>20</code>.</p>
+<h2 id="_30">Вывод</h2>
+<p>В ходе выполнения лабораторной работы изучены принципы клиент-серверной архитектуры и обмена данными с использованием сетевых сокетов Python.</p>
+<p>Реализованы UDP-обмен сообщениями, TCP-сервис математических вычислений, отправка HTML-страницы по HTTP, многопользовательский TCP-чат с потоками, а также HTTP-сервер, принимающий и отображающий оценки по дисциплинам. Многопользовательский чат использует один клиентский файл для всех участников, а журнал оценок хранит списки оценок по названию предмета.</p>
+<p>Практические задания позволяют сравнить модели UDP и TCP, изучить роль HTTP-заголовков и освоить параллельную обработку клиентских соединений. Исходный код и проверочные тесты находятся в папках проекта; отчет оформлен в Markdown и подготовлен для MkDocs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
